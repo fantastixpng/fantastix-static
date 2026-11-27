@@ -11,8 +11,64 @@
   --bg-3-rgb: 255, 255, 255;
   --white-rgb: 255, 255, 255;
   --black-rgb: 39, 39, 42;
+  --fx-primary: #2563EB;
+  --fx-primary-hover: #1D4ED8;
+
+  --fx-dark: #080D18;
+  --fx-dark-secondary: #111C30;
+
+  --fx-light: #F8FAFC;
+  --fx-surface: #F1F5F9;
+
+  --fx-text: #0F172A;
+  --fx-muted: #64748B;
+
+  --fx-border: #E2E8F0;
+
+  --fx-radius: 12px;
 }
 
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--fx-text);
+  background: var(--fx-light);
+}
+
+.btn-primary {
+  background-color: var(--fx-primary);
+  border-color: var(--fx-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--fx-primary-hover);
+  border-color: var(--fx-primary-hover);
+}
+
+.section-dark {
+  background: var(--fx-dark);
+  color: #FFFFFF;
+}
+
+.section-light {
+  background: #FFFFFF;
+}
+
+.section-muted {
+  background: var(--fx-surface);
+}
+
+.service-card {
+  background: #FFFFFF;
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-radius);
+  padding: 24px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: var(--fx-primary);
+  transform: translateY(-4px);
+}
 @media (prefers-reduced-motion: no-preference) {
   :root {
     scroll-behavior: smooth;

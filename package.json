@@ -77,8 +77,20 @@
     "@types/node": "^22.15.30",
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
-    "baseline-browser-mapping": "^2.9.18",
     "dotenv": "^16.5.0",
     "typescript": "^4.9.5"
+  },
+  "allowScripts": {
+    "lmdb@2.5.2": true,
+    "lmdb@2.5.3": true,
+    "@parcel/watcher@2.5.1": true,
+    "core-js@3.46.0": true,
+    "core-js-pure@3.46.0": true,
+    "es5-ext@0.10.64": true,
+    "esbuild@0.25.11": true,
+    "gatsby@5.15.0": true,
+    "gatsby-cli@5.15.0": true,
+    "msgpackr-extract@3.0.3": true,
+    "sharp@0.32.6": true
   }
 }

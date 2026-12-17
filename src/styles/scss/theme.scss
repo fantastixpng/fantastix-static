@@ -6,6 +6,7 @@
 
 // 2. Include any default variable overrides here
 @import "variables-overrides";
+// @import "variables";
 
 // 3. Include remainder of required Bootstrap stylesheets (including any separate color mode stylesheets)
 @import "~bootstrap/scss/variables";
@@ -72,3 +73,4 @@
 @import "icons-list";
 @import "reset";
 @import "custom";
+// @import "bootswatch";

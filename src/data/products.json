@@ -19,7 +19,7 @@
     "name": "Nuku Web App",
     "desc": "Web client application of Nuku-API",
     "imgSrc": "./bg-showcase-2.jpg",
-    "link": "https://pngx-client.netlify.app/",
+    "link": "https://nuku-web.vercel.app/",
     "stack": [
       "JavaScript",
       "NodeJs",

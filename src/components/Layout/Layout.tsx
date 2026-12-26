@@ -1,19 +1,16 @@
-import React from "react";
-import { useStaticQuery, graphql } from "gatsby";
-import 'inter-ui';
-import PropTypes from 'prop-types';
+import React, { PropsWithChildren } from "react";
 import { ToastContainer } from "react-bootstrap";
-import { ThemeProvider, ToastProvider } from "../../contexts/app-context";
-import { lightTheme, darkTheme } from "../../hooks/theme";
-import { useDarkMode } from "../../hooks/use-dark-mode";
-import { useSiteMetadata } from "../../hooks/use-site-metadata";
+import { ThemeProvider, ToastProvider } from "@/contexts/app-context";
+import { lightTheme, darkTheme } from "@/hooks/theme";
+import { useDarkMode } from "@/hooks/use-dark-mode";
+import { useSiteMetadata } from "@/hooks/use-site-metadata";
 import Header from "../Header";
-import Footer from "../Footer2";
+import { FooterSimple as Footer } from "../Footer";
 
 import "./Layout.scss";
 import Seo from "../Seo";
 
-const Layout = ({ children }) => {
+const Layout = ({ children }: PropsWithChildren) => {
   // const { site } = useSiteMetadata();
 
   return (

@@ -1,20 +1,21 @@
 import React from "react";
-import { Toast } from "react-bootstrap";
+import { Toast, ToastContainerProps } from "react-bootstrap";
 import { createPortal } from "react-dom";
+import { ToastType } from '../contexts/app-context';
 
 const Wrapper = {
-  position: 'absolute',
-  right: 0,
-  top: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
 }
 
-export const ToastContainer = ({ toasts }) => {
+export const ToastContainer = ({ toasts }: { toasts: ToastType[] }) => {
     return createPortal(
-        <div>
+        <>
             {toasts.map(item => (
-                <Toast key={item.id} id={item.id}>{item.content}</Toast>
+                <Toast key={item.id}>{item.content}</Toast>
             ))}
-        </div>,
+        </>,
         document.body
     );
 }

@@ -22,6 +22,10 @@ export function getLuminance(rgbColor: { [x: string]: number }) {
 }
 
 export function getInitialColorMode() {
+  if (typeof window === "undefined") {
+    return "light"
+  }
+
   const persistedColorPreference = window.localStorage.getItem("color-mode")
   const hasPersistedPreference = typeof persistedColorPreference === "string"
   // If the user has explicitly chosen light or dark,
@@ -44,4 +48,9 @@ export function getInitialColorMode() {
 
 export const capitalizeWord = (str: string) => {
   return str[0].toUpperCase() + str.substring(1, str.length);
+}
+
+
+export function formatDate(date: Date) {
+  return new Date(date).toLocaleDateString()
 }

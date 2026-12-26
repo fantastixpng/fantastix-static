@@ -69,8 +69,41 @@
 // 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
 // @import "bootstrap/scss/utilities/api";
 
+// @import "~bootstrap/scss/bootstrap";
+
 // 8. Add additional custom code here
-@import "icons-list";
+// @import "icons-list";
 @import "reset";
 @import "custom";
 // @import "bootswatch";
+
+@import "inter-ui/inter.css";
+html {
+  font-family: "Inter", sans-serif;
+}
+
+@supports (font-variation-settings: normal) {
+  html {
+    font-family: "Inter var", sans-serif;
+  }
+}
+
+// 4. Generate theme variants dynamically for your custom component
+@each $state, $value in $theme-colors {
+  .callout-#{$state} {
+    --bs-callout-bg: var(--bs-#{$state}-bg-subtle);
+    --bs-callout-border: var(--bs-#{$state}-border-subtle);
+  }
+}
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+  @include media-breakpoint-up($breakpoint) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+    .callout#{$infix}-horizontal {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+}

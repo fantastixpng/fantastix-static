@@ -1,41 +1,26 @@
-import React from "react"
-import { graphql, Link, useStaticQuery } from "gatsby"
+import React, { PropsWithChildren } from "react"
 import parse from "html-react-parser"
-import PropTypes from "prop-types"
-import BlogNav from "../Nav"
+import BlogNav from "../Header"
 import Seo from "../Seo"
 import "./BlogLayout.module.css"
 import { NavItem, NavLink, Nav } from "react-bootstrap"
-import { capitalizeWord } from "../../libs/utils"
+import { capitalizeWord } from "@/libs/utils"
+import Link from "next/link"
 
 export const Head = () => <Seo title="Blog | Fantastix" />
 
-const Layout = ({ isHomePage = false, children }) => {
-  const title = ""
-
-  // const data = useStaticQuery(graphql`
-  //       query {
-  //           allStrapiCategory {
-  //               edges {
-  //                   node {
-  //                       strapi_id
-  //                       name
-  //                       slug
-  //                   }
-  //               }
-  //           }
-  //       }
-  //   `);
+const Layout = ({ isHomePage = false, children }: PropsWithChildren & { isHomePage?: boolean }) => {
+  const title = "";
 
   return (
     <div data-is-root-path={isHomePage}>
       <header className="global-header">
         {isHomePage ? (
           <h1 className="main-heading">
-            <Link to="/">{parse(title)}</Link>
+            <Link href="/">{parse(title)}</Link>
           </h1>
         ) : (
-          <Link className="header-link-home" to="/">
+          <Link className="header-link-home" href="/">
             {title}
           </Link>
         )}
@@ -89,7 +74,7 @@ const Layout = ({ isHomePage = false, children }) => {
 
       <main className="container">{children}</main>
 
-      <footer className="footer py-8 bg-dark py-5 pb-5 border-top text-light text-body-secondary xbg-body-tertiary text-center">
+      {/* <footer className="footer py-8 bg-dark py-5 pb-5 border-top text-light text-body-secondary xbg-body-tertiary text-center">
         <div className="container">
           <div className="row">
             <div className="col-md-5">
@@ -105,16 +90,16 @@ const Layout = ({ isHomePage = false, children }) => {
               </p>
             </div>
             <div className="col-md-5 text-md-end">
-              <Link to="/privacy-policy" className="text-light me-3">
+              <Link href="/privacy-policy" className="text-light me-3">
                 Privacy Policy
               </Link>
-              <Link to="/terms-of-service" className="text-light">
+              <Link href="/terms-of-service" className="text-light">
                 Terms of Service
               </Link>
             </div>
           </div>
         </div>
-      </footer>
+      </footer> */}
     </div>
   )
 }

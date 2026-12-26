@@ -1,6 +1,3 @@
-import React from 'react'
-import { getImage, GatsbyImage } from 'gatsby-plugin-image'
-
 const Showcase = () => {
   return (
     <section id="" className="showcase p-0">

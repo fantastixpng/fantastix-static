@@ -1,11 +1,4 @@
-import type { GatsbyConfig } from "gatsby"
-import "dotenv/config";
-
-// require("dotenv").config({
-//   path: `.env.${process.env.NODE_ENV}`,
-// });
-
-const config: GatsbyConfig = {
+const config = {
   siteMetadata: {
     title: `Fantastix`,
     description: `Building your business`,
@@ -213,7 +206,6 @@ const config: GatsbyConfig = {
     //     },
     //   },
     // },
-    "gatsby-plugin-react-helmet",
     // {
     //   resolve: `gatsby-source-strapi`,
     //   options: {

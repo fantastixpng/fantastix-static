@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import ProjectCard from "../ProjectCard";
-import products from "../../data/products.json";
+import { ProductCard } from "../ProjectCard";
+import products from "@/data/products.json";
 
 export default function OurProducts() {
   return (
@@ -26,7 +26,7 @@ export default function OurProducts() {
               .filter(project => project.show)
               .map((project, key) => (
                 <Col className="hover-effect" key={key}>
-                  <ProjectCard data={project} />
+                  <ProductCard data={project} />
                 </Col>
               ))}
           </Row>
@@ -53,7 +53,7 @@ export default function OurProducts() {
               .filter(project => project.show)
               .map((project, key) => (
                 <Col className="hover-effect" key={key}>
-                  <ProjectCard data={project} />
+                  <ProductCard data={project} />
                 </Col>
               ))}
           </Row>

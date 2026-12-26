@@ -1,33 +1,27 @@
-import React, { useMemo } from 'react';
-import PropTypes from 'prop-types';
-import { graphql, useStaticQuery } from 'gatsby';
-// import Img from 'gatsby-image';
-import GatsbyImage from 'gatsby-plugin-image'
-
-const Image = ({ src, ...rest }) => {
-  const data = useStaticQuery(graphql`
-    query {
-      images: allFile(filter: { internal: { mediaType: { regex: "/image/" } } }) {
-        edges {
-          node {
-            relativePath
-            extension
-            publicURL
-            childImageSharp {
-              fluid(maxWidth: 600) {
-                ...GatsbyImageSharpFluid
-              }
-              gatsbyImageData(
-                quality: 100
-                placeholder: TRACED_SVG
-                layout: FULL_WIDTH
-              )
-            }
-          }
-        }
-      }
-    }
-  `);
+const Image = ({ src, ...rest }: any) => {
+  // const data = useStaticQuery(graphql`
+  //   query {
+  //     images: allFile(filter: { internal: { mediaType: { regex: "/image/" } } }) {
+  //       edges {
+  //         node {
+  //           relativePath
+  //           extension
+  //           publicURL
+  //           childImageSharp {
+  //             fluid(maxWidth: 600) {
+  //               ...GatsbyImageSharpFluid
+  //             }
+  //             gatsbyImageData(
+  //               quality: 100
+  //               placeholder: TRACED_SVG
+  //               layout: FULL_WIDTH
+  //             )
+  //           }
+  //         }
+  //       }
+  //     }
+  //   }
+  // `);
 
   // const match = useMemo(() => data.images.edges.find(({ node }) => src === node.relativePath), [data, src]);
 
@@ -41,11 +35,6 @@ const Image = ({ src, ...rest }) => {
 
   // return <Img fluid={childImageSharp.fluid} {...rest} />;
   return (<></>)
-};
-
-Image.propTypes = {
-  src: PropTypes.string.isRequired,
-  alt: PropTypes.string,
 };
 
 export default Image;

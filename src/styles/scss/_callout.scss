@@ -1,0 +1,25 @@
+// Base class: shared layout, spacing, and CSS variables
+.callout {
+  --bs-callout-padding: 1.25rem;
+  --bs-callout-margin-y: 1.25rem;
+  --bs-callout-bg: var(--bs-tertiary-bg);
+  --bs-callout-border: var(--bs-border-color);
+
+  padding: var(--bs-callout-padding);
+  margin-top: var(--bs-callout-margin-y);
+  margin-bottom: var(--bs-callout-margin-y);
+  background-color: var(--bs-callout-bg);
+  border-left: 0.25rem solid var(--bs-callout-border);
+  border-radius: var(--bs-border-radius);
+}
+
+// Modifier classes: override variables for variants
+.callout-info {
+  --bs-callout-bg: var(--bs-info-bg-subtle);
+  --bs-callout-border: var(--bs-info-border-subtle);
+}
+
+.callout-warning {
+  --bs-callout-bg: var(--bs-warning-bg-subtle);
+  --bs-callout-border: var(--bs-warning-border-subtle);
+}

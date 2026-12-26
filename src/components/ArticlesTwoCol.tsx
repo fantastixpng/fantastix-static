@@ -1,8 +1,8 @@
-import React from "react"
-import { Col, Row } from "react-bootstrap"
-import ArticleCard from "./ArticleCard"
+import { Col, Row } from "react-bootstrap";
+import ArticleCard from "./ArticleCard";
+import { Article } from '../libs/types';
 
-const ArticlesTwoCol = ({ articles }) => {
+const ArticlesTwoCol = ({ articles }: { articles: Article[] }) => {
     const leftArticlesCount = Math.ceil(articles.length / 5)
     const leftArticles = articles.slice(0, leftArticlesCount)
     const rightArticles = articles.slice(leftArticlesCount, articles.length)

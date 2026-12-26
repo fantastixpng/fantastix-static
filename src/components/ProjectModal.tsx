@@ -1,8 +1,16 @@
+'use client';
+
+import { ProjectDetails } from '@/libs/types';
 import React, { useState } from 'react';
 import { Modal, Button, Badge, Tab, Tabs } from 'react-bootstrap';
-import 'bootstrap/dist/css/bootstrap.min.css';
 
-const ProjectModal = ({ project, show, onHide }) => {
+type ProjectModalProps = {
+    project: ProjectDetails;
+    show: boolean;
+    onHide: () => void;
+};
+
+const ProjectModal = ({ project, show, onHide }: ProjectModalProps) => {
     return (
         <Modal
             show={show}

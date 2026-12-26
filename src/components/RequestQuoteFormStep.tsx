@@ -1,7 +1,10 @@
+'use client';
+
 import React, { Component, useState } from "react"
 import { Alert, Button, Container, Row } from "react-bootstrap"
 
 type StateProp = {
+  [key: string]: string | number | undefined;
   step: number;
   email?: string;
   username?: string;
@@ -13,9 +16,8 @@ type StateProp = {
   // [x: string]: string
 };
 class RequestQuoteFormStep extends Component<any, StateProp> {
-  constructor(props) {
+  constructor(props: any) {
     super(props);
-
 
     this.state = {
       step: 1,
@@ -23,23 +25,23 @@ class RequestQuoteFormStep extends Component<any, StateProp> {
   }
 
   // go back to the previous step
-  prevStep = (event) => {
+  prevStep = (_event: React.MouseEvent<HTMLButtonElement>) => {
     const { step } = this.state;
     this.setState({ step: step - 1 });
   }
 
   // go back to the next step
-  nextStep = (event) => {
+  nextStep = (_event: React.MouseEvent<HTMLButtonElement>) => {
     const { step } = this.state;
     this.setState({ step: step + 1 });
   }
 
   // handle field change
-  handleChange = input => e => {
+  handleChange = (input: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     this.setState({ [input]: e.target.value });
   }
 
-  handleSubmit = (event) => {
+  handleSubmit = (_event: React.FormEvent<HTMLFormElement>) => {
   }
 
   render() {
@@ -89,7 +91,7 @@ class RequestQuoteFormStep extends Component<any, StateProp> {
 
             <div className="col-12 col-lg-4">
               <div className="form-floating mb-3">
-                <select name="industry" id="industry" className="form-select" aria-label="Select your industry" placeholder="Select your industry">
+                <select name="industry" id="industry" className="form-select" aria-label="Select your industry">
                   <option value="" selected>Select your industry</option>
                   <option value="As-soon-as-possible">As soon as possible</option>
                   <option value="With-in-a-month">With in a month</option>
@@ -148,7 +150,7 @@ class RequestQuoteFormStep extends Component<any, StateProp> {
 
             <div className="col-12 col-lg-6">
               <div className="form-floating mb-3">
-                <select name="start-time" id="start" className="form-select" aria-label="Floating label select example" placeholder="When to start?">
+                <select name="start-time" id="start" className="form-select" aria-label="Floating label select example">
                   <option value="" selected>Select your start time</option>
                   <option value="As-soon-as-possible">As soon as possible</option>
                   <option value="in-a-month">In a month</option>
@@ -214,7 +216,7 @@ class RequestQuoteFormStep extends Component<any, StateProp> {
             <div className="row g-2 mt-1">
               <div className="col-12 col-lg-12">
                 <div className="form-floating">
-                  <textarea id="message" className="form-control h-100" name="message" placeholder="Describe your project" rows="4" cols="50" maxlength="200"></textarea>
+                  <textarea id="message" className="form-control h-100" name="message" placeholder="Describe your project" rows={4} cols={50} maxLength={200}></textarea>
                   <label htmlFor="message">Project Details. The more information, the more productive the collaboration and result will be.</label>
                 </div>
                 {/*<span>Tell us more about your project.</span>*/}

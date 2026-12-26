@@ -1,14 +1,17 @@
+'use client';
+
 import React from "react";
 import { Container, Row, Col, Card, Button } from "react-bootstrap";
-import ProjectCard from "../ProjectCard2";
-import projects from "../../data/projects.json";
+import { ProjectCard } from "../ProjectCard";
+import projects from "@/data/projects.json";
 import ProjectModal from "../ProjectModal";
+import { ProjectDetails } from "@/libs/types";
 
 export default function OurWork() {
-  const [selectedProject, setSelectedProject] = React.useState(null);
+  const [selectedProject, setSelectedProject] = React.useState<ProjectDetails | null>(null);
   const [showModal, setShowModal] = React.useState(false);
 
-  const handleProjectClick = (project) => {
+  const handleProjectClick = (project: ProjectDetails) => {
     setSelectedProject(project);
     setShowModal(true);
   };

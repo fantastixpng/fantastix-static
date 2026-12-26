@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState } from 'react'
-import { useSpring, animated } from 'react-spring'
+import { useSpring, animated } from '@react-spring/web'
 
 const AnimatedIcon = () => {
   const [isDarkMode, setDarkMode] = useState(false);
